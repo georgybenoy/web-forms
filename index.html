@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Web Forms – Working with User Data: A responsive HTML5, CSS3, and Vanilla JavaScript registration form.">
+  <meta name="description" content="Web Forms – Working with User Data registration form.">
   <title>Web Forms – Working with User Data</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -31,7 +31,7 @@
       </header>
 
       <p class="overview-copy">
-        Complete your profile below. Every input demonstrates native HTML5 types paired with real-time accessible client-side validation.
+        Fill in your details to set up your profile and preferences.
       </p>
 
       <section class="profile-preview" aria-label="Live profile card preview">
@@ -64,11 +64,11 @@
         </dl>
 
         <div class="preview-tags" id="previewInterests" aria-label="Selected interests">
-          <span class="preview-tag-empty">No interests selected yet</span>
+          <span class="preview-tag-empty">No interests selected</span>
         </div>
       </section>
 
-      <section class="progress-card" aria-label="Form completion progress">
+      <section class="progress-card" aria-label="Required fields progress">
         <div class="progress-header">
           <span>Required fields</span>
           <strong id="progressCount">0 / 5</strong>
@@ -77,10 +77,6 @@
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </section>
-
-      <footer class="overview-footer">
-        <p>Built with semantic HTML5, CSS3 Grid &amp; Flexbox, and Vanilla JS.</p>
-      </footer>
     </aside>
 
     <main class="form-panel">
@@ -91,11 +87,11 @@
           </svg>
         </div>
         <div class="success-body">
-          <h2>Registration submitted</h2>
-          <p id="successHeadline">Your profile has been validated and recorded.</p>
+          <h2>Registration complete</h2>
+          <p id="successHeadline">Your details have been submitted.</p>
           <dl class="success-summary" id="successSummary"></dl>
         </div>
-        <button type="button" class="success-close" id="closeSuccessBtn" aria-label="Dismiss success message">
+        <button type="button" class="success-close" id="closeSuccessBtn" aria-label="Dismiss message">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -109,14 +105,11 @@
             <h2>Create your account</h2>
             <p class="form-hint">Fields marked with <span class="req-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
           </div>
-          <span class="status-pill" id="formStatusPill">Ready</span>
         </div>
 
-        <!-- Section 1: Account & Credentials -->
         <fieldset class="form-section">
           <legend>Account &amp; Credentials</legend>
           <div class="field-grid">
-            <!-- 1. Full Name -->
             <div class="field-group">
               <label for="fullName">Full Name <span class="req-star" aria-hidden="true">*</span></label>
               <input
@@ -127,13 +120,12 @@
                 minlength="2"
                 maxlength="80"
                 autocomplete="name"
-                placeholder="e.g., Aarav Nair"
+                placeholder="Enter your full name"
                 aria-describedby="fullNameError"
               >
               <p class="field-error" id="fullNameError" role="alert"></p>
             </div>
 
-            <!-- 2. Email Address -->
             <div class="field-group">
               <label for="email">Email Address <span class="req-star" aria-hidden="true">*</span></label>
               <input
@@ -142,13 +134,12 @@
                 name="email"
                 required
                 autocomplete="email"
-                placeholder="aarav@example.com"
+                placeholder="you@example.com"
                 aria-describedby="emailError"
               >
               <p class="field-error" id="emailError" role="alert"></p>
             </div>
 
-            <!-- 3. Phone Number -->
             <div class="field-group">
               <label for="phone">Phone Number <span class="req-star" aria-hidden="true">*</span></label>
               <input
@@ -158,13 +149,12 @@
                 required
                 autocomplete="tel"
                 pattern="\+?[0-9\s\-\(\)\.]{7,20}"
-                placeholder="+91 98765 43210"
+                placeholder="+1 (555) 234-5678"
                 aria-describedby="phoneError"
               >
               <p class="field-error" id="phoneError" role="alert"></p>
             </div>
 
-            <!-- 4. Password -->
             <div class="field-group">
               <label for="password">Password <span class="req-star" aria-hidden="true">*</span></label>
               <div class="password-wrapper">
@@ -199,17 +189,15 @@
               <div class="strength-meter" id="strengthMeter" aria-hidden="true">
                 <div class="strength-bar" id="strengthBar"></div>
               </div>
-              <p class="field-help" id="passwordHelp">Use at least 8 characters. Mix letters, numbers, and symbols for a stronger password.</p>
+              <p class="field-help" id="passwordHelp">At least 8 characters. Mix letters, numbers, and symbols.</p>
               <p class="field-error" id="passwordError" role="alert"></p>
             </div>
           </div>
         </fieldset>
 
-        <!-- Section 2: Personal Information -->
         <fieldset class="form-section">
           <legend>Personal Information</legend>
           <div class="field-grid">
-            <!-- 5. Date of Birth -->
             <div class="field-group">
               <label for="dob">Date of Birth</label>
               <input
@@ -222,7 +210,6 @@
               <p class="field-error" id="dobError" role="alert"></p>
             </div>
 
-            <!-- 10. Age -->
             <div class="field-group">
               <label for="age">Age</label>
               <input
@@ -238,7 +225,6 @@
               <p class="field-error" id="ageError" role="alert"></p>
             </div>
 
-            <!-- 8. Country -->
             <div class="field-group">
               <label for="country">Country</label>
               <select id="country" name="country" aria-describedby="countryError">
@@ -260,7 +246,6 @@
               <p class="field-error" id="countryError" role="alert"></p>
             </div>
 
-            <!-- 6. Gender -->
             <fieldset class="field-group nested-fieldset">
               <legend class="sub-legend">Gender</legend>
               <div class="pill-options" role="radiogroup" aria-label="Gender">
@@ -285,24 +270,21 @@
           </div>
         </fieldset>
 
-        <!-- Section 3: Preferences & Profile -->
         <fieldset class="form-section">
           <legend>Preferences &amp; Profile</legend>
           <div class="field-grid">
-            <!-- 9. Website -->
             <div class="field-group">
-              <label for="website">Website / Portfolio</label>
+              <label for="website">Website</label>
               <input
                 type="url"
                 id="website"
                 name="website"
-                placeholder="https://yourportfolio.dev"
+                placeholder="https://example.com"
                 aria-describedby="websiteError"
               >
               <p class="field-error" id="websiteError" role="alert"></p>
             </div>
 
-            <!-- 12. Preferred Contact Time -->
             <div class="field-group">
               <label for="contactTime">Preferred Contact Time</label>
               <input
@@ -315,7 +297,6 @@
               <p class="field-error" id="contactTimeError" role="alert"></p>
             </div>
 
-            <!-- 11. Profile Color -->
             <div class="field-group">
               <label for="profileColor">Profile Color</label>
               <div class="color-picker-row">
@@ -324,14 +305,11 @@
                   id="profileColor"
                   name="profileColor"
                   value="#3B5BDB"
-                  aria-describedby="colorHelp"
                 >
                 <span class="color-hex-badge" id="colorHexValue">#3B5BDB</span>
-                <span class="field-help inline-help" id="colorHelp">Updates your profile accent live</span>
               </div>
             </div>
 
-            <!-- 7. Interests -->
             <fieldset class="field-group field-full nested-fieldset">
               <legend class="sub-legend">Interests</legend>
               <div class="pill-options">
@@ -364,11 +342,9 @@
           </div>
         </fieldset>
 
-        <!-- Section 4: About & Consent -->
         <fieldset class="form-section">
-          <legend>Bio &amp; Agreement</legend>
+          <legend>About &amp; Terms</legend>
           <div class="field-grid">
-            <!-- 13. About Me -->
             <div class="field-group field-full">
               <div class="label-row">
                 <label for="aboutMe">About Me</label>
@@ -379,13 +355,12 @@
                 name="aboutMe"
                 rows="4"
                 maxlength="300"
-                placeholder="Share a bit about what you're building or hoping to learn..."
+                placeholder="Write a short bio..."
                 aria-describedby="aboutMeError"
               ></textarea>
               <p class="field-error" id="aboutMeError" role="alert"></p>
             </div>
 
-            <!-- 14. Terms and Conditions -->
             <div class="field-group field-full">
               <label class="terms-label" for="terms">
                 <input
@@ -401,7 +376,7 @@
                   </svg>
                 </span>
                 <span class="terms-text">
-                  I agree to the <strong>Terms and Conditions</strong> and confirm my registration details are accurate. <span class="req-star" aria-hidden="true">*</span>
+                  I agree to the <strong>Terms and Conditions</strong>. <span class="req-star" aria-hidden="true">*</span>
                 </span>
               </label>
               <p class="field-error" id="termsError" role="alert"></p>
@@ -414,7 +389,7 @@
             Reset Form
           </button>
           <button type="submit" id="submitBtn" class="btn btn-primary">
-            Complete Registration
+            Register
           </button>
         </div>
       </form>

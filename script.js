@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Web Forms – Working with User Data
-   HTML5 Constraint Validation + Custom Vanilla JS Validation & Interactions
-   ========================================================================== */
-
 (function () {
   'use strict';
 
@@ -26,7 +21,6 @@
   const termsInput = document.getElementById('terms');
   const termsLabel = termsInput.closest('.terms-label');
 
-  // Preview & Progress UI
   const previewInitials = document.getElementById('previewInitials');
   const previewName = document.getElementById('previewName');
   const previewEmail = document.getElementById('previewEmail');
@@ -38,18 +32,19 @@
   const progressCount = document.getElementById('progressCount');
   const progressBar = document.getElementById('progressBar');
   const progressFill = document.getElementById('progressFill');
-  const formStatusPill = document.getElementById('formStatusPill');
 
-  // Success Banner
   const successBanner = document.getElementById('successBanner');
   const successHeadline = document.getElementById('successHeadline');
   const successSummary = document.getElementById('successSummary');
   const closeSuccessBtn = document.getElementById('closeSuccessBtn');
 
   const DEFAULT_COLOR = '#3B5BDB';
+  const NAME_PATTERN = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{1,79}$/;
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE_PATTERN = /^\+?[0-9\s\-().]+$/;
+
   const touchedFields = new Set();
 
-  // Set Date of Birth max to today's local date
   function setMaxDobToToday() {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -58,7 +53,6 @@
     dobInput.max = `${yyyy}-${mm}-${dd}`;
   }
 
-  // Format 24h time string ("HH:MM") into readable 12h label
   function formatTimeLabel(timeStr) {
     if (!timeStr || !timeStr.includes(':')) return 'Not set';
     const [rawH, rawM] = timeStr.split(':').map(Number);
@@ -68,7 +62,6 @@
     return `${hour12}:${String(rawM).padStart(2, '0')} ${period}`;
   }
 
-  // Extract up to 2 initials from full name
   function getInitials(name) {
     const parts = name.trim().split(/\s+/).filter(Boolean);
     if (parts.length === 0) return 'YN';
@@ -76,7 +69,6 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
-  // Compute password strength score (0-4)
   function evaluatePasswordStrength(pw) {
     if (!pw) return { width: '0%', color: 'transparent' };
     let score = 0;
@@ -85,15 +77,9 @@
     if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 1;
     if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score += 1;
 
-    if (pw.length < 8) {
-      return { width: '25%', color: '#dc2626' };
-    }
-    if (score <= 2) {
-      return { width: '55%', color: '#d97706' };
-    }
-    if (score === 3) {
-      return { width: '80%', color: '#2563eb' };
-    }
+    if (pw.length < 8) return { width: '25%', color: '#dc2626' };
+    if (score <= 2) return { width: '55%', color: '#d97706' };
+    if (score === 3) return { width: '80%', color: '#2563eb' };
     return { width: '100%', color: '#0d9488' };
   }
 
@@ -103,7 +89,24 @@
     strengthBar.style.backgroundColor = color;
   }
 
-  // Show or clear field validation UI
+  function setPasswordMasked(masked) {
+    passwordInput.type = masked ? 'password' : 'text';
+    togglePasswordBtn.setAttribute('aria-pressed', String(!masked));
+    togglePasswordBtn.setAttribute('aria-label', masked ? 'Show password' : 'Hide password');
+
+    const eyeIcon = togglePasswordBtn.querySelector('.icon-eye');
+    const eyeOffIcon = togglePasswordBtn.querySelector('.icon-eye-off');
+    if (eyeIcon && eyeOffIcon) {
+      eyeIcon.toggleAttribute('hidden', !masked);
+      eyeOffIcon.toggleAttribute('hidden', masked);
+    }
+  }
+
+  function isValidPhoneValue(value) {
+    const digits = value.replace(/\D/g, '');
+    return PHONE_PATTERN.test(value) && digits.length >= 7 && digits.length <= 15;
+  }
+
   function setFieldError(input, errorId, message, showValidState = true) {
     const errorEl = document.getElementById(errorId);
     input.setCustomValidity(message || '');
@@ -112,33 +115,24 @@
       input.classList.add('is-invalid');
       input.classList.remove('is-valid');
       input.setAttribute('aria-invalid', 'true');
-      if (input === termsInput && termsLabel) {
-        termsLabel.classList.add('is-invalid');
-      }
+      if (input === termsInput && termsLabel) termsLabel.classList.add('is-invalid');
       if (errorEl) errorEl.textContent = message;
       return false;
     }
 
     input.classList.remove('is-invalid');
     input.removeAttribute('aria-invalid');
-    if (input === termsInput && termsLabel) {
-      termsLabel.classList.remove('is-invalid');
-    }
+    if (input === termsInput && termsLabel) termsLabel.classList.remove('is-invalid');
     if (errorEl) errorEl.textContent = '';
 
     const hasValue = input.type === 'checkbox'
       ? input.checked
       : input.value.trim().length > 0;
 
-    if (showValidState && hasValue) {
-      input.classList.add('is-valid');
-    } else {
-      input.classList.remove('is-valid');
-    }
+    input.classList.toggle('is-valid', showValidState && hasValue);
     return true;
   }
 
-  // Individual field validators (HTML5 Constraint Validation API + Custom JS Rules)
   const validators = {
     fullName() {
       fullNameInput.setCustomValidity('');
@@ -150,7 +144,7 @@
       if (fullNameInput.validity.tooShort || value.length < 2) {
         return setFieldError(fullNameInput, 'fullNameError', 'Full name must be at least 2 characters.');
       }
-      if (!/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{1,79}$/.test(value)) {
+      if (!NAME_PATTERN.test(value)) {
         return setFieldError(fullNameInput, 'fullNameError', 'Use letters, spaces, hyphens, or apostrophes only.');
       }
       return setFieldError(fullNameInput, 'fullNameError', '');
@@ -159,12 +153,11 @@
     email() {
       emailInput.setCustomValidity('');
       const value = emailInput.value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
       if (emailInput.validity.valueMissing || !value) {
         return setFieldError(emailInput, 'emailError', 'Please enter your email address.');
       }
-      if (emailInput.validity.typeMismatch || !emailRegex.test(value)) {
+      if (emailInput.validity.typeMismatch || !EMAIL_PATTERN.test(value)) {
         return setFieldError(emailInput, 'emailError', 'Enter a valid email address (e.g., name@domain.com).');
       }
       return setFieldError(emailInput, 'emailError', '');
@@ -178,7 +171,7 @@
       if (phoneInput.validity.valueMissing || !value) {
         return setFieldError(phoneInput, 'phoneError', 'Please enter your phone number.');
       }
-      if (phoneInput.validity.patternMismatch || !/^\+?[0-9\s\-().]+$/.test(value)) {
+      if (phoneInput.validity.patternMismatch || !PHONE_PATTERN.test(value)) {
         return setFieldError(phoneInput, 'phoneError', 'Use digits and standard symbols (+, -, spaces, parentheses) only.');
       }
       if (digitsOnly.length < 7 || digitsOnly.length > 15) {
@@ -271,11 +264,10 @@
     }
   };
 
-  // Check if all 5 required fields pass validation silently for progress bar
   function updateProgressAndPreview() {
-    // Live profile preview
     const nameVal = fullNameInput.value.trim();
     const emailVal = emailInput.value.trim();
+    const phoneVal = phoneInput.value.trim();
     const countryVal = countrySelect.value;
     const timeVal = contactTimeInput.value;
     const colorVal = (profileColorInput.value || DEFAULT_COLOR).toUpperCase();
@@ -290,7 +282,6 @@
     colorHexValue.textContent = colorVal;
     previewColorCode.textContent = colorVal;
 
-    // Interests tags in preview
     const checkedInterests = Array.from(form.querySelectorAll('input[name="interests"]:checked'))
       .map((cb) => cb.value);
 
@@ -298,7 +289,7 @@
     if (checkedInterests.length === 0) {
       const emptyTag = document.createElement('span');
       emptyTag.className = 'preview-tag-empty';
-      emptyTag.textContent = 'No interests selected yet';
+      emptyTag.textContent = 'No interests selected';
       previewInterests.appendChild(emptyTag);
     } else {
       checkedInterests.forEach((interest) => {
@@ -309,63 +300,33 @@
       });
     }
 
-    // About me char counter
     aboutCounter.textContent = `${aboutMeInput.value.length} / 300`;
 
-    // Required completion count (5 required fields)
     const checks = [
-      fullNameInput.value.trim().length >= 2 && /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\s.'-]{1,79}$/.test(fullNameInput.value.trim()),
-      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim()),
-      /^\+?[0-9\s\-().]+$/.test(phoneInput.value.trim()) &&
-        phoneInput.value.trim().replace(/\D/g, '').length >= 7 &&
-        phoneInput.value.trim().replace(/\D/g, '').length <= 15,
+      nameVal.length >= 2 && NAME_PATTERN.test(nameVal),
+      EMAIL_PATTERN.test(emailVal),
+      isValidPhoneValue(phoneVal),
       passwordInput.value.length >= 8,
       termsInput.checked
     ];
 
     const completed = checks.filter(Boolean).length;
-    const total = checks.length;
-    const pct = Math.round((completed / total) * 100);
+    const pct = Math.round((completed / checks.length) * 100);
 
-    progressCount.textContent = `${completed} / ${total}`;
+    progressCount.textContent = `${completed} / ${checks.length}`;
     progressBar.setAttribute('aria-valuenow', String(completed));
     progressFill.style.width = `${pct}%`;
-
-    if (completed === total) {
-      formStatusPill.textContent = 'Ready to submit';
-      formStatusPill.classList.add('is-valid');
-      formStatusPill.classList.remove('is-error');
-    } else if (form.querySelector('.is-invalid')) {
-      formStatusPill.textContent = 'Needs attention';
-      formStatusPill.classList.add('is-error');
-      formStatusPill.classList.remove('is-valid');
-    } else {
-      formStatusPill.textContent = 'In progress';
-      formStatusPill.classList.remove('is-valid', 'is-error');
-    }
   }
 
-  // Prevent blur-induced layout shifts from swallowing the first click
+  // Prevent blur-triggered layout shifts from swallowing the toggle click
   togglePasswordBtn.addEventListener('mousedown', (e) => {
     e.preventDefault();
   });
 
-  // Toggle password visibility
   togglePasswordBtn.addEventListener('click', () => {
-    const isHidden = passwordInput.type === 'password';
-    passwordInput.type = isHidden ? 'text' : 'password';
-    togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
-    togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-
-    const eyeIcon = togglePasswordBtn.querySelector('.icon-eye');
-    const eyeOffIcon = togglePasswordBtn.querySelector('.icon-eye-off');
-    if (eyeIcon && eyeOffIcon) {
-      eyeIcon.toggleAttribute('hidden', isHidden);
-      eyeOffIcon.toggleAttribute('hidden', !isHidden);
-    }
+    setPasswordMasked(passwordInput.type !== 'password');
   });
 
-  // Attach blur & live validation listeners
   const fieldBindings = [
     { input: fullNameInput, key: 'fullName', event: 'input' },
     { input: emailInput, key: 'email', event: 'input' },
@@ -393,7 +354,6 @@
     });
   });
 
-  // Live preview listeners for non-error fields
   [countrySelect, contactTimeInput, profileColorInput, aboutMeInput].forEach((el) => {
     el.addEventListener('input', updateProgressAndPreview);
     el.addEventListener('change', updateProgressAndPreview);
@@ -403,7 +363,6 @@
     el.addEventListener('change', updateProgressAndPreview);
   });
 
-  // Capture form snapshot before clearing on valid submission
   function collectSubmittedData() {
     const selectedGender = form.querySelector('input[name="gender"]:checked');
     const selectedInterests = Array.from(form.querySelectorAll('input[name="interests"]:checked'))
@@ -418,14 +377,13 @@
       gender: selectedGender ? selectedGender.value : 'Not specified',
       country: countrySelect.value || 'Not selected',
       interests: selectedInterests.length ? selectedInterests.join(', ') : 'None selected',
-      website: websiteInput.value.trim() || 'Not provided',
       profileColor: (profileColorInput.value || DEFAULT_COLOR).toUpperCase(),
       contactTime: formatTimeLabel(contactTimeInput.value)
     };
   }
 
   function renderSuccessBanner(data) {
-    successHeadline.textContent = `Welcome, ${data.fullName}! Your registration has been validated and cleared for your next entry.`;
+    successHeadline.textContent = `Thanks for registering, ${data.fullName}. Your details have been saved.`;
     successSummary.replaceChildren();
 
     const summaryRows = [
@@ -460,36 +418,21 @@
   function clearValidationUI() {
     touchedFields.clear();
 
-    const allControls = form.querySelectorAll('input, select, textarea');
-    allControls.forEach((ctrl) => {
+    form.querySelectorAll('input, select, textarea').forEach((ctrl) => {
       ctrl.setCustomValidity('');
       ctrl.classList.remove('is-invalid', 'is-valid');
       ctrl.removeAttribute('aria-invalid');
     });
 
     if (termsLabel) termsLabel.classList.remove('is-invalid');
-
     form.querySelectorAll('.field-error').forEach((el) => {
       el.textContent = '';
     });
 
-    // Reset password visibility back to masked
-    passwordInput.type = 'password';
-    togglePasswordBtn.setAttribute('aria-pressed', 'false');
-    togglePasswordBtn.setAttribute('aria-label', 'Show password');
-    const eyeIcon = togglePasswordBtn.querySelector('.icon-eye');
-    const eyeOffIcon = togglePasswordBtn.querySelector('.icon-eye-off');
-    if (eyeIcon && eyeOffIcon) {
-      eyeIcon.removeAttribute('hidden');
-      eyeOffIcon.setAttribute('hidden', '');
-    }
-
+    setPasswordMasked(true);
     updatePasswordStrength();
-    formStatusPill.textContent = 'Ready';
-    formStatusPill.classList.remove('is-valid', 'is-error');
   }
 
-  // Form Submission
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -509,8 +452,7 @@
 
     orderedFields.forEach(({ key, el }) => {
       touchedFields.add(key);
-      const valid = validators[key]();
-      if (!valid) {
+      if (!validators[key]()) {
         isFormValid = false;
         if (!firstInvalidElement) firstInvalidElement = el;
       }
@@ -520,16 +462,10 @@
 
     if (!isFormValid) {
       successBanner.hidden = true;
-      formStatusPill.textContent = 'Needs attention';
-      formStatusPill.classList.add('is-error');
-      formStatusPill.classList.remove('is-valid');
-      if (firstInvalidElement) {
-        firstInvalidElement.focus();
-      }
+      if (firstInvalidElement) firstInvalidElement.focus();
       return;
     }
 
-    // Valid submission: capture summary, show success banner, and clear form
     const submittedData = collectSubmittedData();
     form.reset();
     clearValidationUI();
@@ -537,7 +473,6 @@
     renderSuccessBanner(submittedData);
   });
 
-  // Reset Button Handler
   form.addEventListener('reset', () => {
     window.setTimeout(() => {
       clearValidationUI();
@@ -545,7 +480,6 @@
     }, 0);
   });
 
-  // Clicking the reset button explicitly also dismisses any prior success banner
   document.getElementById('resetBtn').addEventListener('click', () => {
     successBanner.hidden = true;
   });
@@ -554,7 +488,6 @@
     successBanner.hidden = true;
   });
 
-  // Initialize on page load
   setMaxDobToToday();
   updatePasswordStrength();
   updateProgressAndPreview();
