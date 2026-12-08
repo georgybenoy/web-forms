@@ -1,23 +1,16 @@
-# Web Forms – Working with User Data
+# Campus Event RSVP Form
 
-A responsive registration form built with HTML5, CSS3, and Vanilla JavaScript.
+A clean, responsive college event RSVP form built with HTML5, CSS3, and Vanilla JavaScript.
 
-## Form Controls
+## Questions Included
 
-- Full Name (`text`, required)
-- Email Address (`email`, required)
-- Phone Number (`tel`, required, 7–15 digits)
-- Password (`password`, required, min 8 characters, visibility toggle & strength bar)
-- Date of Birth (`date`)
-- Gender (`radio`)
-- Interests (`checkbox`)
-- Country (`select`)
-- Website (`url`)
-- Age (`number`, `13`–`120`)
-- Profile Color (`color`)
-- Preferred Contact Time (`time`)
-- About Me (`textarea`, 300-character limit)
-- Terms and Conditions (`checkbox`, required)
+1. **Full Name** (`text`, required)
+2. **College Email** (`email`, required)
+3. **Phone Number** (`tel`, required, 7–15 digits)
+4. **Department** (`select`, required)
+5. **Will you attend?** (`radio`, required)
+6. **Sessions you're interested in** (`checkbox`, optional)
+7. **Dietary notes or questions** (`textarea`, optional, 250-character limit)
 
 ## Files
 
