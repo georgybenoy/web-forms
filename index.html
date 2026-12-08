@@ -8,9 +8,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
+  <div class="funky-bg" aria-hidden="true">
+    <span class="geo-blob geo-1"></span>
+    <span class="geo-blob geo-2"></span>
+    <span class="geo-blob geo-3"></span>
   </div>
 
   <main class="rsvp-shell">
@@ -21,12 +22,12 @@
         </svg>
       </div>
       <div class="success-body">
-        <h2>RSVP confirmed</h2>
+        <h2>RSVP confirmed!</h2>
         <p id="successHeadline">Your response has been recorded.</p>
         <dl class="success-summary" id="successSummary"></dl>
       </div>
       <button type="button" class="success-close" id="closeSuccessBtn" aria-label="Dismiss message">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -35,7 +36,10 @@
 
     <article class="rsvp-card">
       <header class="rsvp-header">
-        <p class="event-kicker">College Event RSVP</p>
+        <div class="header-badges">
+          <span class="event-kicker">College Event RSVP</span>
+          <span class="event-sticker">Free Entry + Snacks</span>
+        </div>
         <h1>Campus Tech &amp; Maker Meetup</h1>
         <p class="event-meta">Main Auditorium · Saturday, 4:00 PM – 7:00 PM</p>
       </header>
