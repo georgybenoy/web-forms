@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Forms – Working with User Data: A responsive HTML5, CSS3, and Vanilla JavaScript registration form.">
+  <title>Web Forms – Working with User Data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="page-shell">
+    <aside class="overview-panel" aria-label="Registration overview and live profile preview">
+      <header class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-subtitle">Working with User Data</p>
+          <h1>Member Registration</h1>
+        </div>
+      </header>
+
+      <p class="overview-copy">
+        Complete your profile below. Every input demonstrates native HTML5 types paired with real-time accessible client-side validation.
+      </p>
+
+      <section class="profile-preview" aria-label="Live profile card preview">
+        <div class="preview-top">
+          <div class="preview-avatar" id="previewAvatar" aria-hidden="true">
+            <span id="previewInitials">YN</span>
+          </div>
+          <div class="preview-identity">
+            <h2 id="previewName">Your Name</h2>
+            <p id="previewEmail">you@example.com</p>
+          </div>
+        </div>
+
+        <dl class="preview-meta">
+          <div class="preview-meta-row">
+            <dt>Country</dt>
+            <dd id="previewCountry">Not selected</dd>
+          </div>
+          <div class="preview-meta-row">
+            <dt>Contact Time</dt>
+            <dd id="previewTime">10:00 AM</dd>
+          </div>
+          <div class="preview-meta-row">
+            <dt>Accent</dt>
+            <dd class="preview-color-chip">
+              <span class="color-dot" id="previewColorDot"></span>
+              <span id="previewColorCode">#3B5BDB</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="preview-tags" id="previewInterests" aria-label="Selected interests">
+          <span class="preview-tag-empty">No interests selected yet</span>
+        </div>
+      </section>
+
+      <section class="progress-card" aria-label="Form completion progress">
+        <div class="progress-header">
+          <span>Required fields</span>
+          <strong id="progressCount">0 / 5</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <footer class="overview-footer">
+        <p>Built with semantic HTML5, CSS3 Grid &amp; Flexbox, and Vanilla JS.</p>
+      </footer>
+    </aside>
+
+    <main class="form-panel">
+      <div class="success-banner" id="successBanner" role="status" aria-live="polite" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="success-body">
+          <h2>Registration submitted</h2>
+          <p id="successHeadline">Your profile has been validated and recorded.</p>
+          <dl class="success-summary" id="successSummary"></dl>
+        </div>
+        <button type="button" class="success-close" id="closeSuccessBtn" aria-label="Dismiss success message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="registrationForm" class="glass-form" novalidate>
+        <div class="form-top-bar">
+          <div>
+            <h2>Create your account</h2>
+            <p class="form-hint">Fields marked with <span class="req-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+          </div>
+          <span class="status-pill" id="formStatusPill">Ready</span>
+        </div>
+
+        <!-- Section 1: Account & Credentials -->
+        <fieldset class="form-section">
+          <legend>Account &amp; Credentials</legend>
+          <div class="field-grid">
+            <!-- 1. Full Name -->
+            <div class="field-group">
+              <label for="fullName">Full Name <span class="req-star" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                placeholder="e.g., Aarav Nair"
+                aria-describedby="fullNameError"
+              >
+              <p class="field-error" id="fullNameError" role="alert"></p>
+            </div>
+
+            <!-- 2. Email Address -->
+            <div class="field-group">
+              <label for="email">Email Address <span class="req-star" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="aarav@example.com"
+                aria-describedby="emailError"
+              >
+              <p class="field-error" id="emailError" role="alert"></p>
+            </div>
+
+            <!-- 3. Phone Number -->
+            <div class="field-group">
+              <label for="phone">Phone Number <span class="req-star" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                autocomplete="tel"
+                pattern="\+?[0-9\s\-\(\)\.]{7,20}"
+                placeholder="+91 98765 43210"
+                aria-describedby="phoneError"
+              >
+              <p class="field-error" id="phoneError" role="alert"></p>
+            </div>
+
+            <!-- 4. Password -->
+            <div class="field-group">
+              <label for="password">Password <span class="req-star" aria-hidden="true">*</span></label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  required
+                  minlength="8"
+                  maxlength="64"
+                  autocomplete="new-password"
+                  placeholder="Minimum 8 characters"
+                  aria-describedby="passwordHelp passwordError"
+                >
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="toggle-password-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="strength-meter" id="strengthMeter" aria-hidden="true">
+                <div class="strength-bar" id="strengthBar"></div>
+              </div>
+              <p class="field-help" id="passwordHelp">Use at least 8 characters. Mix letters, numbers, and symbols for a stronger password.</p>
+              <p class="field-error" id="passwordError" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 2: Personal Information -->
+        <fieldset class="form-section">
+          <legend>Personal Information</legend>
+          <div class="field-grid">
+            <!-- 5. Date of Birth -->
+            <div class="field-group">
+              <label for="dob">Date of Birth</label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                min="1900-01-01"
+                aria-describedby="dobError"
+              >
+              <p class="field-error" id="dobError" role="alert"></p>
+            </div>
+
+            <!-- 10. Age -->
+            <div class="field-group">
+              <label for="age">Age</label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                min="13"
+                max="120"
+                step="1"
+                placeholder="13 – 120"
+                aria-describedby="ageError"
+              >
+              <p class="field-error" id="ageError" role="alert"></p>
+            </div>
+
+            <!-- 8. Country -->
+            <div class="field-group">
+              <label for="country">Country</label>
+              <select id="country" name="country" aria-describedby="countryError">
+                <option value="">Select your country</option>
+                <option value="India">India</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="Netherlands">Netherlands</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Japan">Japan</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="Brazil">Brazil</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="countryError" role="alert"></p>
+            </div>
+
+            <!-- 6. Gender -->
+            <fieldset class="field-group nested-fieldset">
+              <legend class="sub-legend">Gender</legend>
+              <div class="pill-options" role="radiogroup" aria-label="Gender">
+                <label class="pill-choice">
+                  <input type="radio" name="gender" value="Female">
+                  <span>Female</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="gender" value="Male">
+                  <span>Male</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="gender" value="Non-binary">
+                  <span>Non-binary</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="gender" value="Prefer not to say">
+                  <span>Prefer not to say</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <!-- Section 3: Preferences & Profile -->
+        <fieldset class="form-section">
+          <legend>Preferences &amp; Profile</legend>
+          <div class="field-grid">
+            <!-- 9. Website -->
+            <div class="field-group">
+              <label for="website">Website / Portfolio</label>
+              <input
+                type="url"
+                id="website"
+                name="website"
+                placeholder="https://yourportfolio.dev"
+                aria-describedby="websiteError"
+              >
+              <p class="field-error" id="websiteError" role="alert"></p>
+            </div>
+
+            <!-- 12. Preferred Contact Time -->
+            <div class="field-group">
+              <label for="contactTime">Preferred Contact Time</label>
+              <input
+                type="time"
+                id="contactTime"
+                name="contactTime"
+                value="10:00"
+                aria-describedby="contactTimeError"
+              >
+              <p class="field-error" id="contactTimeError" role="alert"></p>
+            </div>
+
+            <!-- 11. Profile Color -->
+            <div class="field-group">
+              <label for="profileColor">Profile Color</label>
+              <div class="color-picker-row">
+                <input
+                  type="color"
+                  id="profileColor"
+                  name="profileColor"
+                  value="#3B5BDB"
+                  aria-describedby="colorHelp"
+                >
+                <span class="color-hex-badge" id="colorHexValue">#3B5BDB</span>
+                <span class="field-help inline-help" id="colorHelp">Updates your profile accent live</span>
+              </div>
+            </div>
+
+            <!-- 7. Interests -->
+            <fieldset class="field-group field-full nested-fieldset">
+              <legend class="sub-legend">Interests</legend>
+              <div class="pill-options">
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="Web Development">
+                  <span>Web Development</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="UI/UX Design">
+                  <span>UI/UX Design</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="Open Source">
+                  <span>Open Source</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="AI & Data">
+                  <span>AI &amp; Data</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="Mobile Apps">
+                  <span>Mobile Apps</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="checkbox" name="interests" value="Cloud & DevOps">
+                  <span>Cloud &amp; DevOps</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <!-- Section 4: About & Consent -->
+        <fieldset class="form-section">
+          <legend>Bio &amp; Agreement</legend>
+          <div class="field-grid">
+            <!-- 13. About Me -->
+            <div class="field-group field-full">
+              <div class="label-row">
+                <label for="aboutMe">About Me</label>
+                <span class="char-counter" id="aboutCounter">0 / 300</span>
+              </div>
+              <textarea
+                id="aboutMe"
+                name="aboutMe"
+                rows="4"
+                maxlength="300"
+                placeholder="Share a bit about what you're building or hoping to learn..."
+                aria-describedby="aboutMeError"
+              ></textarea>
+              <p class="field-error" id="aboutMeError" role="alert"></p>
+            </div>
+
+            <!-- 14. Terms and Conditions -->
+            <div class="field-group field-full">
+              <label class="terms-label" for="terms">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  name="terms"
+                  required
+                  aria-describedby="termsError"
+                >
+                <span class="custom-checkbox" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="terms-text">
+                  I agree to the <strong>Terms and Conditions</strong> and confirm my registration details are accurate. <span class="req-star" aria-hidden="true">*</span>
+                </span>
+              </label>
+              <p class="field-error" id="termsError" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="reset" id="resetBtn" class="btn btn-secondary">
+            Reset Form
+          </button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            Complete Registration
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
