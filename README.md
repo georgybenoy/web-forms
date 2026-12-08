@@ -30,18 +30,26 @@ A responsive, accessible registration form application built with **HTML5**, **C
 ## Project Structure
 
 ```text
-#cl-web-forms/
+web-forms/
 ├── index.html   # Semantic HTML5 form structure
 ├── style.css    # Glassmorphism theme, responsive Grid/Flexbox, states
 ├── script.js    # Client-side validation, live preview, and submission flow
 └── README.md    # Project documentation
 ```
 
+## Tech Stack
+
+- **HTML5**: Semantic elements, Constraint Validation attributes, and native input types.
+- **CSS3**: Custom properties, Grid & Flexbox, frosted glassmorphism, and responsive media queries.
+- **Vanilla JavaScript**: Real-time validation, password visibility toggle, live profile preview, and dynamic summary state.
+
 ## Running Locally
 
-Open `index.html` directly in any modern browser, or serve the folder over a local static server:
+Clone the repository and open `index.html` in any modern browser, or serve it with a local static server:
 
 ```bash
+git clone https://github.com/georgybenoy/web-forms.git
+cd web-forms
 python -m http.server 8080
 ```
 
